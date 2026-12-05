@@ -12,6 +12,7 @@ const BAA_CONFIG = {
   preview: true            // false hides the "preview" bar
 };
 
+document.documentElement.classList.add("js");
 {
   const C = BAA_CONFIG;
   const $ = (s, r = document) => r.querySelector(s);
@@ -64,7 +65,7 @@ const BAA_CONFIG = {
   const pct = (c) => Math.min(100, Math.round((c.raised / goal(c)) * 100));
   const card = (c) => `
     <a class="camp" href="campaign.html#${esc(c.id)}">
-      <div class="pic"><img src="${esc(c.img)}" alt="" loading="lazy" width="640" height="400">${c.example ? '<span class="badge">EXAMPLE</span>' : ""}<span class="badge v">✓ Verified</span></div>
+      <div class="pic"><img src="${esc(c.img)}" alt="" loading="lazy" width="640" height="400">${c.example ? '<span class="badge">EXAMPLE</span>' : ""}<span class="badge v">✓ Verified</span>${c.pb ? `<span class="pb"><b>${esc(c.pb[0])}</b>${esc(c.pb[1])}</span>` : ""}</div>
       <div class="body">
         <div class="tags"><span>${esc(c.sport)}</span><span>${esc(c.state)}</span><span>${esc(c.gender)}</span></div>
         <h3>${esc(c.title)}</h3>
@@ -160,7 +161,7 @@ const BAA_CONFIG = {
     err.hidden = true;
     const why = [];
     if (a.age === "under14") why.push("Athletes need to be 14 or older to apply.");
-    if (a.sport === "cricket") why.push("We support every sport except cricket, which already has strong backing in India.");
+    if (a.sport === "cricket") why.push("Cricket isn\u2019t part of our programme, as it already has strong support in India.");
     if (a.level === "no") why.push("You need to have competed at district level or above.");
     if (a.need === "no") why.push("We prioritise athletes whose families can't cover their training costs.");
     $("#elig-minor").hidden = a.age !== "14to17";
@@ -169,6 +170,50 @@ const BAA_CONFIG = {
     if (why.length) $("#elig-why").innerHTML = why.map((w) => `<li>${esc(w)}</li>`).join("");
     target.classList.add("show"); target.tabIndex = -1; target.focus();
   });
+
+  // count-up numbers
+  const counters = $$("[data-count]");
+  const runCount = (el) => {
+    const end = Number(el.dataset.count), pre = el.dataset.pre || "", suf = el.dataset.suf || "";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { el.innerHTML = pre + end.toLocaleString("en-IN") + suf; return; }
+    const t0 = performance.now(), dur = 1200;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      el.innerHTML = pre + v.toLocaleString("en-IN") + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  // reveal on scroll
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    if (e.target.dataset.count) runCount(e.target);
+    io.unobserve(e.target);
+  }), { threshold: 0.2 }) : null;
+  $$(".reveal, [data-count]").forEach((el) => io ? io.observe(el) : (el.classList.add("in"), el.dataset.count && runCount(el)));
+
+  // performance chart (example season: 100m times)
+  const chart = $("#perf-chart");
+  if (chart) {
+    const pts = [12.42, 12.35, 12.31, 12.24, 12.19, 12.1, 12.06, 11.98, 11.94];
+    const labels = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const draw = () => {
+      const W = chart.clientWidth, H = chart.clientHeight, pad = { l: 44, r: 16, t: 20, b: 28 };
+      const lo = 11.85, hi = 12.5;
+      const x = (i) => pad.l + (i * (W - pad.l - pad.r)) / (pts.length - 1);
+      const y = (v) => pad.t + ((v - lo) / (hi - lo)) * (H - pad.t - pad.b);
+      const line = pts.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+      const area = line + `L${x(pts.length - 1)} ${H - pad.b}L${x(0)} ${H - pad.b}Z`;
+      const grid = [12.4, 12.2, 12.0].map((v) => `<path d="M${pad.l} ${y(v)}H${W - pad.r}" stroke="#262C38"/><text x="${pad.l - 8}" y="${y(v) + 4}" text-anchor="end" fill="#8B93A3" font-size="12">${v.toFixed(1)}s</text>`).join("");
+      const ticks = labels.map((l, i) => (W < 520 && i % 2) ? "" : `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" fill="#8B93A3" font-size="12">${l}</text>`).join("");
+      const last = pts.length - 1;
+      chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Example: 100m time falling from 12.42s in April to 11.94s in December">
+        <defs><linearGradient id="pa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A1F" stop-opacity=".45"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></linearGradient></defs>
+        ${grid}${ticks}<path d="${area}" fill="url(#pa)"/><path d="${line}" fill="none" stroke="#FF5A1F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="${x(last)}" cy="${y(pts[last])}" r="7" fill="#FFB020" stroke="#0B0D12" stroke-width="3"/>
+        <text x="${x(last) - 12}" y="${y(pts[last]) - 14}" text-anchor="end" fill="#fff" font-weight="800" font-size="15">PB 11.94s</text></svg>`;
+    };
+    const ro = new ResizeObserver(draw); ro.observe(chart);
+  }
 
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 }

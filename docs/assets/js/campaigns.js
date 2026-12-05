@@ -2,7 +2,7 @@
    When real campaigns go live: replace these entries, set example:false, and use a consented photo in img. */
 const BAA_CAMPAIGNS = [
   {
-    id: "para-sprinter-bihar", example: true,
+    id: "para-sprinter-bihar", example: true, pb: ["PB","400m T54 · 58.9s"],
     title: "Help a para-sprinter from Bihar race at the national championships",
     sport: "Para-athletics", state: "Bihar", gender: "Men", age: 22, level: "State medallist",
     img: "assets/img/ex-para.svg", raised: 78500, supporters: 64, daysLeft: 18,
@@ -19,7 +19,7 @@ const BAA_CAMPAIGNS = [
     updates: [["Week 2", "New tyres fitted. Back on the track five days a week."], ["Week 1", "Campaign verified and live."]]
   },
   {
-    id: "boxer-manipur", example: true,
+    id: "boxer-manipur", example: true, pb: ["State","Champion · 57kg"],
     title: "Get a 19-year-old boxer from Manipur to the senior nationals",
     sport: "Boxing", state: "Manipur", gender: "Women", age: 19, level: "National quarter-finalist",
     img: "assets/img/ex-boxing.svg", raised: 41200, supporters: 37, daysLeft: 26,
@@ -36,7 +36,7 @@ const BAA_CAMPAIGNS = [
     updates: [["Week 1", "Campaign verified and live. Camp starts next month."]]
   },
   {
-    id: "wrestler-maharashtra", example: true,
+    id: "wrestler-maharashtra", example: true, pb: ["2×","State champion U17"],
     title: "Back a 17-year-old wrestler from Kolhapur on his way to the junior nationals",
     sport: "Wrestling", state: "Maharashtra", gender: "Men", age: 17, level: "State champion (U17)",
     img: "assets/img/ex-wrestling.svg", raised: 60500, supporters: 58, daysLeft: 9,
@@ -52,7 +52,7 @@ const BAA_CAMPAIGNS = [
     updates: [["Week 3", "Academy fees paid for the first three months."], ["Week 1", "Campaign verified and live, with guardian consent."]]
   },
   {
-    id: "sprinter-kerala", example: true,
+    id: "sprinter-kerala", example: true, pb: ["PB","100m · 12.1s"],
     title: "Help a 20-year-old sprinter from Kerala break 12 seconds",
     sport: "Athletics", state: "Kerala", gender: "Women", age: 20, level: "University medallist",
     img: "assets/img/ex-athletics.svg", raised: 22000, supporters: 19, daysLeft: 34,
@@ -69,7 +69,7 @@ const BAA_CAMPAIGNS = [
     updates: [["Week 1", "Campaign verified and live."]]
   },
   {
-    id: "archer-jharkhand", example: true,
+    id: "archer-jharkhand", example: true, pb: ["648","70m round score"],
     title: "A recurve bow of his own for a 21-year-old archer from Jharkhand",
     sport: "Archery", state: "Jharkhand", gender: "Men", age: 21, level: "National ranking event finalist",
     img: "assets/img/ex-archery.svg", raised: 112000, supporters: 91, daysLeft: 6,
@@ -85,7 +85,7 @@ const BAA_CAMPAIGNS = [
     updates: [["Week 4", "Bow ordered from the supplier."], ["Week 2", "80% funded, thanks to 70 supporters."], ["Week 1", "Campaign verified and live."]]
   },
   {
-    id: "hockey-odisha", example: true,
+    id: "hockey-odisha", example: true, pb: ["Squad","State senior team"],
     title: "Keep an 18-year-old hockey player from Odisha at her residential academy",
     sport: "Hockey", state: "Odisha", gender: "Women", age: 18, level: "State team player",
     img: "assets/img/ex-hockey.svg", raised: 35000, supporters: 28, daysLeft: 21,
