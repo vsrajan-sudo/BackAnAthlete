@@ -29,4 +29,4 @@ python3 tools/build.py && rm -rf docs && cp -r site docs
 ```
 
 ## Artwork
-Every picture is an original scribble-and-wash drawing made by `tools/gen_expressive.py` (`python3 tools/gen_expressive.py site/assets/img`; then delete `site/assets/img/src`). Each scene is a short function in that file, so poses, sports and colours are easy to change. Pages pick an image with a `[[photo key |caption]]` tag, using the keys listed in `PHOTOS` in `tools/build.py`.
+Every athlete picture is an original pen-scribble drawing made by `tools/gen_scribble.py` (`python3 tools/gen_scribble.py site/assets/img`). The watercolour backgrounds come from `tools/gen_expressive.py textures`. Each scene is a short function, so poses and sports are easy to change. Pages pick an image with a `[[photo key |caption]]` tag, using the keys listed in `PHOTOS` in `tools/build.py`.

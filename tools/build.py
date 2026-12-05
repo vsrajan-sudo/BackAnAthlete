@@ -7,17 +7,17 @@ SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
 
 # Original scribble-and-wash illustrations (tools/gen_expressive.py), keyed by name.
 PHOTOS = {
-    "track": ("ex-sprint", "Scribbled ink drawing of two sprinters driving to the line over an orange and blue wash", "Athletics"),
-    "athletics": ("ex-athletics", "Scribbled ink drawing of a sprinter mid-stride", "Athletics"),
-    "wrestling": ("ex-wrestling", "Scribbled ink drawing of two wrestlers locked together", "Wrestling"),
-    "boxing": ("ex-boxing", "Scribbled ink drawing of two boxers mid-bout", "Boxing"),
-    "hockey": ("ex-hockey", "Scribbled ink drawing of a hockey player driving the ball", "Hockey"),
-    "archery": ("ex-archery", "Scribbled ink drawing of an archer at full draw", "Archery"),
-    "para": ("ex-para", "Scribbled ink drawing of a wheelchair racer at speed", "Para-athletics"),
-    "lifting": ("ex-lifting", "Scribbled ink drawing of a weightlifter holding the bar overhead", "Weightlifting"),
-    "football": ("ex-football", "Scribbled ink drawing of a footballer striking the ball", "Football"),
-    "coach": ("ex-coach", "Scribbled ink drawing of a boxer training with her coach", "Boxing"),
-    "kabaddi": ("ex-kabaddi", "Scribbled ink drawing of a kabaddi raider reaching for the touch", "Kabaddi"),
+    "track": ("ex-sprint", "Chaotic pen-scribble drawing of two sprinters driving to the line", "Athletics"),
+    "athletics": ("ex-athletics", "Pen-scribble drawing of a sprinter mid-stride", "Athletics"),
+    "wrestling": ("ex-wrestling", "Pen-scribble drawing of two wrestlers locked together", "Wrestling"),
+    "boxing": ("ex-boxing", "Pen-scribble drawing of two boxers mid-bout", "Boxing"),
+    "hockey": ("ex-hockey", "Pen-scribble drawing of a hockey player driving the ball", "Hockey"),
+    "archery": ("ex-archery", "Pen-scribble drawing of an archer at full draw", "Archery"),
+    "para": ("ex-para", "Pen-scribble drawing of a wheelchair racer at speed", "Para-athletics"),
+    "lifting": ("ex-lifting", "Pen-scribble drawing of a weightlifter holding the bar overhead", "Weightlifting"),
+    "football": ("ex-football", "Pen-scribble drawing of a footballer striking the ball", "Football"),
+    "coach": ("ex-coach", "Pen-scribble drawing of a boxer training with her coach", "Boxing"),
+    "kabaddi": ("ex-kabaddi", "Pen-scribble drawing of a kabaddi raider reaching for the touch", "Kabaddi"),
 }
 
 
