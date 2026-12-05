@@ -1,0 +1,32 @@
+title: Browse athletes | Back an Athlete
+desc: Find a verified athlete to back. Filter campaigns by sport, state and gender, and see each athlete's goal, budget and progress.
+nav: campaigns
+data: yes
+a1: Join waitlist|donors.html#waitlist
+a2: How it works|how-it-works.html
+---
+<section class="hero" style="padding-bottom:24px">
+  <div class="wrap stack" style="gap:16px">
+    <div><span class="eyebrow"><i></i>Example campaigns · Live campaigns from January 2027</span></div>
+    <h1>Back a rising athlete</h1>
+    <p class="lede">Every athlete is verified, every budget is itemised, and every rupee is reported. Pick a sport, a state or a story that matters to you.</p>
+  </div>
+</section>
+<section style="padding-bottom:96px">
+  <div class="wrap">
+    <div class="filters" role="search">
+      <label class="q"><span class="sr">Search</span><input id="f-q" type="search" placeholder="Search by sport, state or story" aria-label="Search campaigns"></label>
+      <select id="f-sport" aria-label="Sport"><option value="">All sports</option></select>
+      <select id="f-state" aria-label="State"><option value="">All states</option></select>
+      <select id="f-gender" aria-label="Gender"><option value="">Women and men</option></select>
+      <button class="btn btn-line btn-sm" type="button" id="f-reset">Reset</button>
+    </div>
+    <p class="small" id="count" aria-live="polite" style="margin-bottom:14px"></p>
+    <div class="grid" id="campaigns"></div>
+    <div class="empty" id="none" hidden><h3>No campaigns match</h3><p class="small">Try another sport or state, or reset the filters.</p></div>
+    <div class="card" style="margin-top:28px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+      <div><h3>Donations open in January 2027</h3><p>We can't accept money until our NGO partner and payment setup are in place. Join the waitlist and we'll invite you the moment campaigns go live.</p></div>
+      <a class="btn btn-acc" href="#" data-form="donor">Join the waitlist</a>
+    </div>
+  </div>
+</section>

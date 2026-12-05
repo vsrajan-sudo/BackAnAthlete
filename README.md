@@ -1,0 +1,32 @@
+# Back an Athlete website
+
+A static website that costs ₹0 to run: GitHub Pages hosts it, Tally runs the forms, and wa.me links open WhatsApp.
+
+## Folders
+| Folder | What's in it |
+|---|---|
+| `docs/` | **The live website.** GitHub Pages serves this folder. |
+| `src/pages/` | Page content: a short header, then the page body. |
+| `src/assets/js/site.js` | **Settings** (`BAA_CONFIG`): WhatsApp, email, Tally links, and the switch that opens donations. |
+| `src/assets/js/campaigns.js` | **Campaign data.** All six current entries are examples; replace them with real campaigns. |
+| `tools/build.py` | Builds the site and holds the list of Unsplash photos (`PHOTOS`). |
+
+## Go live
+1. Settings → Pages → Deploy from a branch → `main`, folder `/docs` → Save.
+2. Fill in `BAA_CONFIG` in `docs/assets/js/site.js` (and the copy in `src/`): WhatsApp number, email and Tally links. Then set `preview: false`.
+3. When the NGO agreement and payment gateway are ready, set `donationsOpen: true` and `donateUrl`.
+
+## Tally forms (free)
+| Key | Form | Redirect after submitting |
+|---|---|---|
+| `athlete` | Athlete application: eligibility, details, documents upload, guardian consent for under-18s | `thanks-athlete.html` |
+| `donor` | Donor waitlist: name, email, phone, sport or state of interest | `thanks-donor.html` |
+| `report` | Report fraud or a concern (anonymous allowed) | `thanks-report.html` |
+
+## Editing
+```
+python3 tools/build.py && rm -rf docs && cp -r site docs
+```
+
+## Photos
+Free Unsplash photos are linked straight from images.unsplash.com, which the Unsplash licence allows. To change a photo, edit its ID in `PHOTOS` in `tools/build.py`. If a photo can't load, a bright orange panel shows in its place.
