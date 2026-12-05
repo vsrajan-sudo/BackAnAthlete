@@ -28,5 +28,5 @@ A static website that costs ₹0 to run: GitHub Pages hosts it, Tally runs the f
 python3 tools/build.py && rm -rf docs && cp -r site docs
 ```
 
-## Photos
-Illustrations are original pencil-style sketches drawn by `tools/gen_sketch.py` (run `python3 tools/gen_sketch.py site/assets/img`). To use a different sketch on a page, change the key in its `[[photo ...]]` tag; the keys are listed in `PHOTOS` in `tools/build.py`.
+## Artwork
+Every picture is an original scribble-and-wash drawing made by `tools/gen_expressive.py` (`python3 tools/gen_expressive.py site/assets/img`; then delete `site/assets/img/src`). Each scene is a short function in that file, so poses, sports and colours are easy to change. Pages pick an image with a `[[photo key |caption]]` tag, using the keys listed in `PHOTOS` in `tools/build.py`.

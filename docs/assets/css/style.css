@@ -340,3 +340,32 @@ dialog p{color:var(--muted);margin-bottom:18px}
 @media (max-width:640px){.kpis{grid-template-columns:1fr 1fr}.perf{grid-template-columns:1fr}.hero.x .mosaic .photo:first-child{transform:none}}
 @media (prefers-reduced-motion:reduce){.ticker .track{animation:none}.js .reveal{opacity:1;transform:none}}
 .photo.sketch{background:#F7F5F0}
+
+/* ===== v5: scribble-and-wash art direction ===== */
+.photo.art{background:#FBF6EC}
+.hero.x{background:#FBF6EC url(../img/wash-hero.webp) center/cover no-repeat;color:#1B1D2A}
+.hero.x::before{background:linear-gradient(90deg,rgba(251,246,236,.82) 0%,rgba(251,246,236,.55) 45%,rgba(251,246,236,0) 75%)}
+.hero.x h1{color:#1B1D2A}
+.hero.x h1 em{background:linear-gradient(90deg,#E2452F,#9C3A6E 55%,#2E4AA4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero.x .lede{color:#3A3F4B}
+.hero.x .eyebrow{background:rgba(255,255,255,.7);color:#9B2310}
+.hero.x .btn-line{border-color:#1B1D2A;color:#1B1D2A}
+.hero.x .btn-line:hover{background:#1B1D2A;color:#fff}
+.hero.x .trust span{color:#1B1D2A}
+.hero.x .photo{box-shadow:0 24px 50px -24px rgba(60,30,40,.55);border:6px solid #fff}
+.kpis{background:rgba(27,29,42,.12)}
+.kpis div{background:rgba(255,255,255,.72);backdrop-filter:blur(6px)}
+.kpis .num{color:#1B1D2A}
+.kpis .num small{color:#E2452F}
+.kpis p{color:#4B5260}
+.sports figure{background:#FBF6EC;aspect-ratio:1/1}
+.sports img{width:100%;height:100%;object-fit:cover}
+.sports figcaption{left:10px;bottom:10px;background:rgba(255,255,255,.88);color:#1B1D2A;text-shadow:none;padding:4px 10px;border-radius:8px;font-size:15px}
+.band.acc{background:#F3EBDD url(../img/wash-band.webp) center/cover;color:#1B1D2A}
+.band.acc .lede{color:#3A3F4B}
+.band.acc .btn-line{border-color:#1B1D2A;color:#1B1D2A}
+.band.acc .btn-ink{background:#1B1D2A;color:#fff}
+.steps li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23E2452F' stroke-width='1.6' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M8 31c0-14 11-23 23-22s21 10 20 22-11 21-23 20S9 44 10 31'/%3E%3Cpath d='M12 27c2-11 13-17 22-15s16 11 14 21-12 17-22 15-15-10-13-20'/%3E%3C/g%3E%3C/svg%3E") left center/56px no-repeat;padding:12px 0 10px 12px;min-height:56px}
+.camp .pic{background:#FBF6EC}
+.camp-page .pic{background:#FBF6EC}
+.big-quote em{background:linear-gradient(90deg,#E2452F,#9C3A6E 55%,#2E4AA4);-webkit-background-clip:text;background-clip:text;color:transparent}

@@ -5,17 +5,19 @@ import os, re, shutil, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
 
-# Original pencil-sketch illustrations (tools/gen_sketch.py), keyed by name.
+# Original scribble-and-wash illustrations (tools/gen_expressive.py), keyed by name.
 PHOTOS = {
-    "track": ("sk-track", "Pencil sketch of two sprinters racing to the line", "Athletics"),
-    "wrestling": ("sk-wrestling", "Pencil sketch of two wrestlers locked together", "Wrestling"),
-    "boxing": ("sk-boxing", "Pencil sketch of two boxers mid-bout", "Boxing"),
-    "hockey": ("sk-hockey", "Pencil sketch of a hockey player driving the ball", "Hockey"),
-    "archery": ("sk-archery", "Pencil sketch of an archer aiming at the target", "Archery"),
-    "para": ("sk-para", "Pencil sketch of a wheelchair racer at speed", "Para-athletics"),
-    "lifting": ("sk-lifting", "Pencil sketch of a weightlifter holding the bar overhead", "Weightlifting"),
-    "football": ("sk-football", "Pencil sketch of a footballer striking the ball", "Football"),
-    "coach": ("sk-coach", "Pencil sketch of a boxer training with her coach", "Boxing"),
+    "track": ("ex-sprint", "Scribbled ink drawing of two sprinters driving to the line over an orange and blue wash", "Athletics"),
+    "athletics": ("ex-athletics", "Scribbled ink drawing of a sprinter mid-stride", "Athletics"),
+    "wrestling": ("ex-wrestling", "Scribbled ink drawing of two wrestlers locked together", "Wrestling"),
+    "boxing": ("ex-boxing", "Scribbled ink drawing of two boxers mid-bout", "Boxing"),
+    "hockey": ("ex-hockey", "Scribbled ink drawing of a hockey player driving the ball", "Hockey"),
+    "archery": ("ex-archery", "Scribbled ink drawing of an archer at full draw", "Archery"),
+    "para": ("ex-para", "Scribbled ink drawing of a wheelchair racer at speed", "Para-athletics"),
+    "lifting": ("ex-lifting", "Scribbled ink drawing of a weightlifter holding the bar overhead", "Weightlifting"),
+    "football": ("ex-football", "Scribbled ink drawing of a footballer striking the ball", "Football"),
+    "coach": ("ex-coach", "Scribbled ink drawing of a boxer training with her coach", "Boxing"),
+    "kabaddi": ("ex-kabaddi", "Scribbled ink drawing of a kabaddi raider reaching for the touch", "Kabaddi"),
 }
 
 
@@ -23,7 +25,7 @@ def photo(m):
     key, cls, tag = m.group(1), (m.group(2) or ""), (m.group(3) or "")
     fn, alt, sport = PHOTOS[key]
     t = f'<span class="tagline">{html.escape(tag)}</span>' if tag else ""
-    return f'<div class="photo sketch {cls}" data-sport="{sport}"><img src="assets/img/{fn}.svg" alt="{html.escape(alt)}" loading="lazy">{t}</div>'
+    return f'<div class="photo art {cls}" data-sport="{sport}"><img src="assets/img/{fn}.webp" alt="{html.escape(alt)}" loading="lazy">{t}</div>'
 
 
 NAV = [("campaigns", "campaigns.html", "Browse athletes"), ("athletes", "athletes.html", "For athletes"),
@@ -80,7 +82,7 @@ LAYOUT = """<!DOCTYPE html>
       <div><h3>Donors</h3><ul><li><a href="campaigns.html">Browse athletes</a></li><li><a href="donors.html">How giving works</a></li><li><a href="how-it-works.html#money">Where the money goes</a></li><li><a href="report.html">Report a fake fundraiser</a></li></ul></div>
       <div><h3>Contact</h3><ul><li>Email: <a data-email href="#">listed at launch</a></li><li><a href="#" data-wa>WhatsApp</a></li><li><a href="about.html">About us</a></li><li><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></li></ul></div>
     </div>
-    <div class="foot-legal"><span>© <span data-year>2026</span> Back an Athlete. Illustrations are original sketches; they don't show athletes on our programme.</span><span>We never ask athletes for money.</span></div>
+    <div class="foot-legal"><span>© <span data-year>2026</span> Back an Athlete. Illustrations are original artworks and don't show athletes on our programme.</span><span>We never ask athletes for money.</span></div>
   </div>
 </footer>
 <div class="action-bar"><a class="btn btn-line" href="{a2_href}">{a2}</a><a class="btn btn-acc" href="{a1_href}">{a1}</a></div>
