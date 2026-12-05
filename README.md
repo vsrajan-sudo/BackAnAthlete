@@ -29,4 +29,4 @@ python3 tools/build.py && rm -rf docs && cp -r site docs
 ```
 
 ## Photos
-Free Unsplash photos are linked straight from images.unsplash.com, which the Unsplash licence allows. To change a photo, edit its ID in `PHOTOS` in `tools/build.py`. If a photo can't load, a bright orange panel shows in its place.
+Illustrations are original pencil-style sketches drawn by `tools/gen_sketch.py` (run `python3 tools/gen_sketch.py site/assets/img`). To use a different sketch on a page, change the key in its `[[photo ...]]` tag; the keys are listed in `PHOTOS` in `tools/build.py`.

@@ -339,3 +339,4 @@ dialog p{color:var(--muted);margin-bottom:18px}
 .big-quote em{font-style:normal;color:var(--acc)}
 @media (max-width:640px){.kpis{grid-template-columns:1fr 1fr}.perf{grid-template-columns:1fr}.hero.x .mosaic .photo:first-child{transform:none}}
 @media (prefers-reduced-motion:reduce){.ticker .track{animation:none}.js .reveal{opacity:1;transform:none}}
+.photo.sketch{background:#F7F5F0}

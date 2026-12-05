@@ -5,30 +5,26 @@ import os, re, shutil, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
 
-# Free Unsplash photos, hotlinked (allowed by the Unsplash licence). Swap ids here to change a photo everywhere.
+# Original pencil-sketch illustrations (tools/gen_sketch.py), keyed by name.
 PHOTOS = {
-    "track": ("1601400457112-2bf137c7f5d7", "Runners in red and blue jerseys racing on a track", "Rosario Fernandes", "Athletics"),
-    "wrestling": ("1771238113635-1f062e3845f9", "Two wrestlers grappling in a dusty arena", "Anand Godini", "Wrestling"),
-    "hockey": ("1764967116421-342cb89025bf", "Young hockey player holding a stick on a grass field", "Arjun Baroi", "Hockey"),
-    "boxing": ("1560330947-5a667c83ab23", "Boxers sparring in the ring", "Amit Chivilkar", "Boxing"),
-    "swim": ("1784619850974-6876841f12c4", "Swimmer in cap and goggles in the pool", "Bharat Vishawakarma", "Swimming"),
-    "football": ("1780548545759-434981c7c46e", "Footballers in action on a green field", "jebin ephrimraj", "Football"),
-    "mat": ("1771909720952-3f6aea71ab4e", "Indoor stadium with a wrestling mat", "ARTO SURAJ", "Wrestling"),
-    "hoops": ("1698882161709-1200b7cb730b", "Young woman holding a basketball", "Bandan Mohammed", "Basketball"),
-    "gloves": ("1681203888755-bd61fe3558eb", "Boxer in gloves ready to train", "Rajat Kashyap", "Boxing"),
+    "track": ("sk-track", "Pencil sketch of two sprinters racing to the line", "Athletics"),
+    "wrestling": ("sk-wrestling", "Pencil sketch of two wrestlers locked together", "Wrestling"),
+    "boxing": ("sk-boxing", "Pencil sketch of two boxers mid-bout", "Boxing"),
+    "hockey": ("sk-hockey", "Pencil sketch of a hockey player driving the ball", "Hockey"),
+    "archery": ("sk-archery", "Pencil sketch of an archer aiming at the target", "Archery"),
+    "para": ("sk-para", "Pencil sketch of a wheelchair racer at speed", "Para-athletics"),
+    "lifting": ("sk-lifting", "Pencil sketch of a weightlifter holding the bar overhead", "Weightlifting"),
+    "football": ("sk-football", "Pencil sketch of a footballer striking the ball", "Football"),
+    "coach": ("sk-coach", "Pencil sketch of a boxer training with her coach", "Boxing"),
 }
 
 
 def photo(m):
     key, cls, tag = m.group(1), (m.group(2) or ""), (m.group(3) or "")
-    pid, alt, who, sport = PHOTOS[key]
-    src = f"https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&w=1100&q=70"
+    fn, alt, sport = PHOTOS[key]
     t = f'<span class="tagline">{html.escape(tag)}</span>' if tag else ""
-    return (f'<div class="photo {cls}" data-sport="{sport}"><img src="{src}" alt="{html.escape(alt)}" loading="lazy" '
-            f'referrerpolicy="no-referrer">{t}</div>')
+    return f'<div class="photo sketch {cls}" data-sport="{sport}"><img src="assets/img/{fn}.svg" alt="{html.escape(alt)}" loading="lazy">{t}</div>'
 
-
-CREDITS = ", ".join(sorted({v[2] for v in PHOTOS.values()}))
 
 NAV = [("campaigns", "campaigns.html", "Browse athletes"), ("athletes", "athletes.html", "For athletes"),
        ("donors", "donors.html", "For donors"), ("how", "how-it-works.html", "How it works"), ("about", "about.html", "About")]
@@ -84,7 +80,7 @@ LAYOUT = """<!DOCTYPE html>
       <div><h3>Donors</h3><ul><li><a href="campaigns.html">Browse athletes</a></li><li><a href="donors.html">How giving works</a></li><li><a href="how-it-works.html#money">Where the money goes</a></li><li><a href="report.html">Report a fake fundraiser</a></li></ul></div>
       <div><h3>Contact</h3><ul><li>Email: <a data-email href="#">listed at launch</a></li><li><a href="#" data-wa>WhatsApp</a></li><li><a href="about.html">About us</a></li><li><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></li></ul></div>
     </div>
-    <div class="foot-legal"><span>© <span data-year>2026</span> Back an Athlete. Photos from Unsplash ({credits}), used to illustrate sport in India; they don't show athletes on our programme.</span><span>We never ask athletes for money.</span></div>
+    <div class="foot-legal"><span>© <span data-year>2026</span> Back an Athlete. Illustrations are original sketches; they don't show athletes on our programme.</span><span>We never ask athletes for money.</span></div>
   </div>
 </footer>
 <div class="action-bar"><a class="btn btn-line" href="{a2_href}">{a2}</a><a class="btn btn-acc" href="{a1_href}">{a1}</a></div>
@@ -120,7 +116,7 @@ def build():
         a1 = m.get("a1", "Back an athlete|campaigns.html").split("|")
         a2 = m.get("a2", "Apply|athletes.html#check").split("|")
         page = LAYOUT.format(title=html.escape(m["title"]), desc=html.escape(m["desc"]), nav=nav, langs=langs, body=body,
-                             credits=CREDITS, scripts=scripts, a1=a1[0], a1_href=a1[1], a2=a2[0], a2_href=a2[1])
+                             scripts=scripts, a1=a1[0], a1_href=a1[1], a2=a2[0], a2_href=a2[1])
         if m.get("nobar") == "yes":
             page = re.sub(r'<div class="action-bar">.*?</div>\n', "", page)
         open(os.path.join(OUT, fn.replace(".src.html", ".html")), "w", encoding="utf-8").write(page)
