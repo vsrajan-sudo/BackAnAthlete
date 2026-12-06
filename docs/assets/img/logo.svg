@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Back an Athlete</title><rect width="64" height="64" rx="16" fill="#FF5A1F"/><path d="M14 44L32 20L50 44" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="12" r="0" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="200" height="240" role="img"><title>BackAnAthlete</title>
+<g transform="translate(0 0)">
+<defs><clipPath id="s"><path d="M100 22 L175 42 V108 C175 160 142 194 100 216 C58 194 25 160 25 108 V42 Z"/></clipPath></defs>
+<path d="M100 6 L190 30 V108 C190 168 152 208 100 234 C48 208 10 168 10 108 V30 Z" fill="#0B2257"/>
+<path d="M100 22 L175 42 V108 C175 160 142 194 100 216 C58 194 25 160 25 108 V42 Z" fill="#FFFFFF"/>
+<g clip-path="url(#s)">
+  <path d="M25 104 L90 122 L90 164 L25 158 Z M175 104 L110 122 L110 164 L175 158 Z" fill="#F37A0C"/>
+  <g stroke="#FFFFFF" stroke-width="3" fill="none"><path d="M86 133 L25 122" /><path d="M86 140 L25 134" /><path d="M86 147 L25 146" /><path d="M114 133 L175 122" /><path d="M114 140 L175 134" /><path d="M114 147 L175 146" /></g>
+  <path d="M0 192 H66 V168 H134 V192 H200 V240 H0 Z" fill="#0B2257"/>
+  <path d="M66 176 H134" stroke="#FFFFFF" stroke-width="3"/>
+</g>
+<g fill="#0B2257">
+  <circle cx="100" cy="62" r="12.5"/>
+  <path d="M76 80 Q100 73 124 80 L114 124 Q100 128 86 124 Z"/>
+  <path d="M86.5 120 H99 L98.5 168 H85 Z M101 120 H113.5 L115 168 H101.5 Z"/>
+</g>
+<g stroke="#0B2257" stroke-width="12" stroke-linecap="round" fill="none"><path d="M82 86 L70 62 L67 46"/><path d="M118 86 L130 62 L133 46"/></g>
+<g fill="#0B2257"><circle cx="66.5" cy="42" r="8.5"/><circle cx="133.5" cy="42" r="8.5"/></g>
+</g>
+</svg>
