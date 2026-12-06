@@ -203,13 +203,13 @@ document.documentElement.classList.add("js");
       const y = (v) => pad.t + ((v - lo) / (hi - lo)) * (H - pad.t - pad.b);
       const line = pts.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
       const area = line + `L${x(pts.length - 1)} ${H - pad.b}L${x(0)} ${H - pad.b}Z`;
-      const grid = [12.4, 12.2, 12.0].map((v) => `<path d="M${pad.l} ${y(v)}H${W - pad.r}" stroke="#262C38"/><text x="${pad.l - 8}" y="${y(v) + 4}" text-anchor="end" fill="#8B93A3" font-size="12">${v.toFixed(1)}s</text>`).join("");
-      const ticks = labels.map((l, i) => (W < 520 && i % 2) ? "" : `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" fill="#8B93A3" font-size="12">${l}</text>`).join("");
+      const grid = [12.4, 12.2, 12.0].map((v) => `<path d="M${pad.l} ${y(v)}H${W - pad.r}" stroke="#2B4683"/><text x="${pad.l - 8}" y="${y(v) + 4}" text-anchor="end" fill="#8A96BA" font-size="12">${v.toFixed(1)}s</text>`).join("");
+      const ticks = labels.map((l, i) => (W < 520 && i % 2) ? "" : `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" fill="#8A96BA" font-size="12">${l}</text>`).join("");
       const last = pts.length - 1;
       chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Example: 100m time falling from 12.42s in April to 11.94s in December">
-        <defs><linearGradient id="pa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A1F" stop-opacity=".45"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></linearGradient></defs>
-        ${grid}${ticks}<path d="${area}" fill="url(#pa)"/><path d="${line}" fill="none" stroke="#FF5A1F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-        <circle cx="${x(last)}" cy="${y(pts[last])}" r="7" fill="#FFB020" stroke="#0B0D12" stroke-width="3"/>
+        <defs><linearGradient id="pa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F37A0C" stop-opacity=".45"/><stop offset="1" stop-color="#F37A0C" stop-opacity="0"/></linearGradient></defs>
+        ${grid}${ticks}<path d="${area}" fill="url(#pa)"/><path d="${line}" fill="none" stroke="#F37A0C" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="${x(last)}" cy="${y(pts[last])}" r="7" fill="#FFB020" stroke="#081A45" stroke-width="3"/>
         <text x="${x(last) - 12}" y="${y(pts[last]) - 14}" text-anchor="end" fill="#fff" font-weight="800" font-size="15">PB 11.94s</text></svg>`;
     };
     const ro = new ResizeObserver(draw); ro.observe(chart);

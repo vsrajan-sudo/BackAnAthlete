@@ -5,6 +5,9 @@ import os, re, shutil, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
 
+# Full address of the live site, used for link previews on WhatsApp and social media. Change it if the site moves.
+SITE_URL = "https://vsrajan-sudo.github.io/BackAnathelete/"
+
 # Original scribble-and-wash illustrations (tools/gen_expressive.py), keyed by name.
 PHOTOS = {
     "track": ("ex-sprint", "Chaotic pen-scribble drawing of two sprinters driving to the line", "Athletics"),
@@ -48,11 +51,16 @@ LAYOUT = """<!DOCTYPE html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#FF5A1F">
+<meta name="theme-color" content="#0B2257">
+<meta property="og:image" content="{site_url}assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,600;0,700;0,800;0,900;1,600;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -60,7 +68,7 @@ LAYOUT = """<!DOCTYPE html>
 <div class="preview-bar" role="note"><b>Preview.</b> The pilot opens on 1 January 2027. Campaigns shown are examples.</div>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Back an Athlete home"><img src="assets/img/logo.svg" alt="" width="38" height="38"><b>Back<span>an</span>Athlete</b></a>
+    <a class="brand" href="index.html" aria-label="BackAnAthlete home"><img src="assets/img/logo.svg" alt="" width="44" height="53"><span class="wm"><b>Back<span>An</span>Athlete</b><small>From Promise to Podium.</small></span></a>
     <nav class="nav" id="site-nav" aria-label="Main">
 {nav}
     </nav>
@@ -77,12 +85,12 @@ LAYOUT = """<!DOCTYPE html>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
-      <div class="foot-brand"><b>Back<span>an</span>Athlete</b><p>No athlete should have to fund their dream alone. Donations are received by our registered NGO partner, which issues receipts and pays for each athlete's approved needs.</p></div>
+      <div class="foot-brand"><img src="assets/img/logo-full-white.svg" alt="BackAnAthlete: From Promise to Podium" width="320" height="91" loading="lazy"><p>No athlete should have to fund their dream alone. Donations are received by our registered NGO partner, which issues receipts and pays for each athlete's approved needs.</p></div>
       <div><h3>Athletes</h3><ul><li><a href="athletes.html">Who can apply</a></li><li><a href="athletes.html#check">Check eligibility</a></li><li><a href="athletes.html#documents">Documents</a></li><li><a href="safeguarding.html">Safeguarding</a></li></ul></div>
       <div><h3>Donors</h3><ul><li><a href="campaigns.html">Browse athletes</a></li><li><a href="donors.html">How giving works</a></li><li><a href="how-it-works.html#money">Where the money goes</a></li><li><a href="report.html">Report a fake fundraiser</a></li></ul></div>
       <div><h3>Contact</h3><ul><li>Email: <a data-email href="#">listed at launch</a></li><li><a href="#" data-wa>WhatsApp</a></li><li><a href="about.html">About us</a></li><li><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></li></ul></div>
     </div>
-    <div class="foot-legal"><span>© <span data-year>2026</span> Back an Athlete. Illustrations are original artworks and don't show athletes on our programme.</span><span>We never ask athletes for money.</span></div>
+    <div class="foot-legal"><span>© <span data-year>2026</span> BackAnAthlete. Illustrations are original artworks and don't show athletes on our programme.</span><span>We never ask athletes for money.</span></div>
   </div>
 </footer>
 <div class="action-bar"><a class="btn btn-line" href="{a2_href}">{a2}</a><a class="btn btn-acc" href="{a1_href}">{a1}</a></div>
@@ -117,7 +125,7 @@ def build():
         scripts = ('<script src="assets/js/campaigns.js"></script>\n' if m.get("data") == "yes" else "") + '<script src="assets/js/site.js"></script>'
         a1 = m.get("a1", "Back an athlete|campaigns.html").split("|")
         a2 = m.get("a2", "Apply|athletes.html#check").split("|")
-        page = LAYOUT.format(title=html.escape(m["title"]), desc=html.escape(m["desc"]), nav=nav, langs=langs, body=body,
+        page = LAYOUT.format(site_url=SITE_URL, title=html.escape(m["title"]), desc=html.escape(m["desc"]), nav=nav, langs=langs, body=body,
                              scripts=scripts, a1=a1[0], a1_href=a1[1], a2=a2[0], a2_href=a2[1])
         if m.get("nobar") == "yes":
             page = re.sub(r'<div class="action-bar">.*?</div>\n', "", page)
