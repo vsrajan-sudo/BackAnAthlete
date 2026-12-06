@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
 
 # Full address of the live site, used for link previews on WhatsApp and social media. Change it if the site moves.
-SITE_URL = "https://vsrajan-sudo.github.io/BackAnathelete/"
+SITE_URL = "https://vsrajan-sudo.github.io/BackAnAthlete/"
 
 # Original scribble-and-wash illustrations (tools/gen_expressive.py), keyed by name.
 PHOTOS = {
