@@ -1,4 +1,4 @@
-"""Static site builder for Back an Athlete: wraps page bodies in the shared layout.
+"""Static site builder for Back An Athlete: wraps page bodies in the shared layout.
 Usage: python3 tools/build.py   (reads src/, writes site/)"""
 import os, re, shutil, html
 
@@ -8,31 +8,56 @@ SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
 # Full address of the live site, used for link previews on WhatsApp and social media. Change it if the site moves.
 SITE_URL = "https://vsrajan-sudo.github.io/BackAnAthlete/"
 
-# Original scribble-and-wash illustrations (tools/gen_expressive.py), keyed by name.
+# Pictures, keyed by name. Each starts as an original pen-scribble drawing (tools/gen_scribble.py).
+# To use a real photograph instead, save it as docs/assets/img/photos/<name>.jpg (landscape, about 1600 px wide,
+# with written permission from anyone shown) and rebuild: the photo then replaces the drawing everywhere.
 PHOTOS = {
-    "track": ("ex-sprint", "Chaotic pen-scribble drawing of two sprinters driving to the line", "Athletics"),
+    "track": ("ex-sprint", "Pen-scribble drawing of two sprinters driving to the line", "Athletics"),
     "athletics": ("ex-athletics", "Pen-scribble drawing of a sprinter mid-stride", "Athletics"),
-    "wrestling": ("ex-wrestling", "Pen-scribble drawing of two wrestlers locked together", "Wrestling"),
-    "boxing": ("ex-boxing", "Pen-scribble drawing of two boxers mid-bout", "Boxing"),
-    "hockey": ("ex-hockey", "Pen-scribble drawing of a hockey player driving the ball", "Hockey"),
-    "archery": ("ex-archery", "Pen-scribble drawing of an archer at full draw", "Archery"),
-    "para": ("ex-para", "Pen-scribble drawing of a wheelchair racer at speed", "Para-athletics"),
+    "swimming": ("ex-swimming", "Pen-scribble drawing of a swimmer mid-stroke", "Swimming"),
+    "badminton": ("ex-badminton", "Pen-scribble drawing of a badminton player reaching for a smash", "Badminton"),
     "lifting": ("ex-lifting", "Pen-scribble drawing of a weightlifter holding the bar overhead", "Weightlifting"),
-    "football": ("ex-football", "Pen-scribble drawing of a footballer striking the ball", "Football"),
+    "shooting": ("ex-shooting", "Pen-scribble drawing of a shooter aiming at a target", "Shooting"),
+    "judo": ("ex-judo", "Pen-scribble drawing of two judoka mid-throw", "Judo"),
+    "tabletennis": ("ex-tabletennis", "Pen-scribble drawing of a table tennis player playing a forehand", "Table tennis"),
+    "boxing": ("ex-boxing", "Pen-scribble drawing of two boxers mid-bout", "Boxing"),
     "coach": ("ex-coach", "Pen-scribble drawing of a boxer training with her coach", "Boxing"),
-    "kabaddi": ("ex-kabaddi", "Pen-scribble drawing of a kabaddi raider reaching for the touch", "Kabaddi"),
+    "archery": ("ex-archery", "Pen-scribble drawing of an archer at full draw", "Archery"),
+    "wrestling": ("ex-wrestling", "Pen-scribble drawing of two wrestlers locked together", "Wrestling"),
 }
+# The first-phase sports, in the order the site lists them.
+SPORTS = ["athletics", "swimming", "badminton", "lifting", "shooting", "judo", "tabletennis", "boxing"]
+
+
+def picture(key):
+    """Path to a real photo if one has been added, else the drawing."""
+    real = os.path.join(ROOT, "docs", "assets", "img", "photos", key + ".jpg")
+    return f"assets/img/photos/{key}.jpg" if os.path.exists(real) else f"assets/img/{PHOTOS[key][0]}.webp"
 
 
 def photo(m):
     key, cls, tag = m.group(1), (m.group(2) or ""), (m.group(3) or "")
     fn, alt, sport = PHOTOS[key]
     t = f'<span class="tagline">{html.escape(tag)}</span>' if tag else ""
-    return f'<div class="photo art {cls}" data-sport="{sport}"><img src="assets/img/{fn}.webp" alt="{html.escape(alt)}" loading="lazy">{t}</div>'
+    return f'<div class="photo art {cls}" data-sport="{sport}"><img src="{picture(key)}" alt="{html.escape(alt)}" loading="lazy">{t}</div>'
 
 
-NAV = [("campaigns", "campaigns.html", "Browse athletes"), ("athletes", "athletes.html", "For athletes"),
-       ("donors", "donors.html", "For donors"), ("how", "how-it-works.html", "How it works"), ("about", "about.html", "About")]
+def sports(_m):
+    """The grid of first-phase sports."""
+    return "\n".join(f'<figure><img src="{picture(k)}" alt="{html.escape(PHOTOS[k][1])}" width="1200" height="900" loading="lazy">'
+                     f'<figcaption>{PHOTOS[k][2]}</figcaption></figure>' for k in SPORTS)
+
+
+def ticker(_m):
+    items = "".join(f"<span>{PHOTOS[k][2]}</span>" for k in SPORTS)
+    return f'<div class="ticker" aria-hidden="true"><div class="track">{items * 3}</div></div>'
+
+
+# Official social channels. Their addresses go in BAA_CONFIG.social in src/assets/js/site.js.
+CHANNELS = [("instagram", "Instagram"), ("x", "X"), ("youtube", "YouTube")]
+
+NAV = [("athletes", "athletes.html", "For athletes"), ("donors", "donors.html", "For donors"),
+       ("how", "how-it-works.html", "How it works"), ("faq", "faq.html", "FAQ"), ("about", "about.html", "About")]
 
 LANGS = [("", "English"), ("hi", "हिन्दी"), ("bn", "বাংলা"), ("te", "తెలుగు"), ("mr", "मराठी"), ("ta", "தமிழ்"), ("ur", "اردو"),
          ("gu", "ગુજરાતી"), ("kn", "ಕನ್ನಡ"), ("ml", "മലയാളം"), ("pa", "ਪੰਜਾਬੀ"), ("or", "ଓଡ଼ିଆ"), ("as", "অসমীয়া")]
@@ -56,19 +81,20 @@ LAYOUT = """<!DOCTYPE html>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,600;0,700;0,800;0,900;1,600;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body{body_cls}>
 <a class="skip" href="#main">Skip to content</a>
-<div class="preview-bar" role="note"><b>Preview.</b> The pilot opens on 1 January 2027. Campaigns shown are examples.</div>
+<div class="preview-bar" role="note"><b>Pilot opening soon:</b> <a href="donors.html#waitlist">join the waitlist</a>. Campaigns shown are examples.</div>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="BackAnAthlete home"><img src="assets/img/logo.svg" alt="" width="44" height="53"><span class="wm"><b>Back<span>An</span>Athlete</b><small>From Promise to Podium.</small></span></a>
+    <a class="brand" href="index.html"><img src="assets/img/logo-header.png" alt="Back An Athlete home" width="166" height="52"></a>
     <nav class="nav" id="site-nav" aria-label="Main">
 {nav}
     </nav>
@@ -85,12 +111,12 @@ LAYOUT = """<!DOCTYPE html>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
-      <div class="foot-brand"><img src="assets/img/logo-full-white.svg" alt="BackAnAthlete: From Promise to Podium" width="320" height="91" loading="lazy"><p>No athlete should have to fund their dream alone. Donations are received by our registered NGO partner, which issues receipts and pays for each athlete's approved needs.</p></div>
-      <div><h3>Athletes</h3><ul><li><a href="athletes.html">Who can apply</a></li><li><a href="athletes.html#check">Check eligibility</a></li><li><a href="athletes.html#documents">Documents</a></li><li><a href="safeguarding.html">Safeguarding</a></li></ul></div>
-      <div><h3>Donors</h3><ul><li><a href="campaigns.html">Browse athletes</a></li><li><a href="donors.html">How giving works</a></li><li><a href="how-it-works.html#money">Where the money goes</a></li><li><a href="report.html">Report a fake fundraiser</a></li></ul></div>
-      <div><h3>Contact</h3><ul><li>Email: <a data-email href="#">listed at launch</a></li><li><a href="#" data-wa>WhatsApp</a></li><li><a href="about.html">About us</a></li><li><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></li></ul></div>
+      <div class="foot-brand"><img src="assets/img/logo-full-white.png" alt="Back An Athlete: From Promise to Podium" width="300" height="96" loading="lazy"><p>No athlete should have to fund their dream alone. Donations are received by our registered NGO partner, which issues receipts and pays for each athlete's approved needs.</p></div>
+      <div><h3>Athletes</h3><ul><li><a href="athletes.html">Who can apply</a></li><li><a href="eligibility.html">Check eligibility and apply</a></li><li><a href="safeguarding.html">Safeguarding</a></li></ul></div>
+      <div><h3>Donors</h3><ul><li><a href="campaigns.html">Back an athlete</a></li><li><a href="donors.html">How giving works</a></li><li><a href="how-it-works.html#money">Where the money goes</a></li><li><a href="terms.html#refunds">Refunds</a></li><li><a href="report.html">Report a fake fundraiser</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li>Email: <a data-email href="#">listed at launch</a></li><li><a href="#" data-wa>WhatsApp</a></li>{channels}<li><a href="terms.html#grievances">Complaints and grievances</a></li><li><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></li></ul></div>
     </div>
-    <div class="foot-legal"><span>© <span data-year>2026</span> BackAnAthlete. Illustrations are original artworks and don't show athletes on our programme.</span><span>We never ask athletes for money.</span></div>
+    <div class="foot-legal"><span>© <span data-year>2026</span> Back An Athlete. Photos (from <a href="terms.html#credits">Unsplash</a>) and drawings are illustrations and don't show athletes on our programme.</span><span>We never ask athletes for money.</span></div>
   </div>
 </footer>
 <div class="action-bar"><a class="btn btn-line" href="{a2_href}">{a2}</a><a class="btn btn-acc" href="{a1_href}">{a1}</a></div>
@@ -99,6 +125,21 @@ LAYOUT = """<!DOCTYPE html>
 </body>
 </html>
 """
+
+
+def team_photo(m):
+    """A team member's photo if docs/assets/img/photos/team-<name>.jpg exists, else their initial."""
+    key, initial = m.group(1), m.group(2)
+    if os.path.exists(os.path.join(ROOT, "docs", "assets", "img", "photos", f"team-{key}.jpg")):
+        return f'<div class="avatar"><img src="assets/img/photos/team-{key}.jpg" alt="" loading="lazy"></div>'
+    return f'<div class="avatar initial" aria-hidden="true">{initial}</div>'
+
+
+def channel_links(cls):
+    """Links to the official social channels; site.js fills in the addresses from BAA_CONFIG.social."""
+    if cls:
+        return "".join(f'<a class="{cls}" href="#" data-social="{k}">{n}</a>' for k, n in CHANNELS)
+    return "".join(f'<li><a href="#" data-social="{k}">{n}</a></li>' for k, n in CHANNELS)
 
 
 def parse(text):
@@ -122,12 +163,15 @@ def build():
         m, body = parse(open(os.path.join(SRC, "pages", fn), encoding="utf-8").read())
         nav = "\n".join(f'      <a href="{h}"{" aria-current=page" if k == m.get("nav") else ""}>{l}</a>' for k, h, l in NAV)
         body = re.sub(r"\[\[photo (\w+)(?: ([\w -]+?))?(?: \|(.+?))?\]\]", photo, body.strip())
+        body = re.sub(r'<div class="avatar" data-photo="(\w+)">(\w)</div>', team_photo, body)
+        body = body.replace("[[sports]]", sports(None)).replace("[[ticker]]", ticker(None)).replace("[[channels]]", channel_links("btn btn-line btn-sm"))
         scripts = ('<script src="assets/js/campaigns.js"></script>\n' if m.get("data") == "yes" else "") + '<script src="assets/js/site.js"></script>'
         a1 = m.get("a1", "Back an athlete|campaigns.html").split("|")
-        a2 = m.get("a2", "Apply|athletes.html#check").split("|")
-        page = LAYOUT.format(site_url=SITE_URL, title=html.escape(m["title"]), desc=html.escape(m["desc"]), nav=nav, langs=langs, body=body,
+        a2 = m.get("a2", "Apply|eligibility.html").split("|")
+        bar = m.get("bar") == "yes"
+        page = LAYOUT.format(site_url=SITE_URL, body_cls=' class="has-bar"' if bar else "", channels=channel_links(None), title=html.escape(m["title"]), desc=html.escape(m["desc"]), nav=nav, langs=langs, body=body,
                              scripts=scripts, a1=a1[0], a1_href=a1[1], a2=a2[0], a2_href=a2[1])
-        if m.get("nobar") == "yes":
+        if not bar:  # the floating Apply / Back an athlete bar shows on the home page only
             page = re.sub(r'<div class="action-bar">.*?</div>\n', "", page)
         open(os.path.join(OUT, fn.replace(".src.html", ".html")), "w", encoding="utf-8").write(page)
     open(os.path.join(OUT, ".nojekyll"), "w").close()

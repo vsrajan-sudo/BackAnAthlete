@@ -1,9 +1,15 @@
-/* Back an Athlete website. All the settings you need to change are in BAA_CONFIG. */
+/* Back An Athlete website. All the settings you need to change are in BAA_CONFIG. */
 const BAA_CONFIG = {
   whatsapp: "",            // official WhatsApp number with country code, digits only, e.g. "919812345678"
-  email: "",               // official email, e.g. "hello@backanathlete.in"
+  email: "",               // official email on our own domain (to be confirmed), e.g. "hello@backanathlete.com"
+  gmail: "",               // the existing Back An Athlete Gmail address
+  social: {                // full links to the official accounts
+    instagram: "",         // e.g. "https://www.instagram.com/<handle>/" (the account already exists)
+    x: "",
+    youtube: ""
+  },
   forms: {                 // free Tally form links, e.g. "https://tally.so/r/abc123"
-    athlete: "",           // athlete application (or register interest before launch)
+    athlete: "",           // athlete application form. The eligibility answers are passed on as age, sport, level, coach, need
     donor: "",             // donor waitlist
     report: ""             // report fraud or a concern
   },
@@ -51,20 +57,25 @@ document.documentElement.classList.add("js");
     if (url) { el.href = url; if (/^https?:/.test(url)) { el.target = "_blank"; el.rel = "noopener"; } }
     else el.addEventListener("click", (e) => { e.preventDefault(); soon(title, body); });
   };
-  $$("[data-wa]").forEach((el) => wire(el, C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(el.dataset.wa || "Hello Back an Athlete, I'd like to know more.")}` : "",
-    "WhatsApp opens at launch", "Our official WhatsApp number will be listed here before the pilot opens on 1 January 2027."));
+  $$("[data-wa]").forEach((el) => wire(el, C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(el.dataset.wa || "Hello Back An Athlete, I'd like to know more.")}` : "",
+    "WhatsApp opens at launch", "Our official WhatsApp number will be listed here before the pilot opens."));
+  const names = { instagram: "Instagram", x: "X", youtube: "YouTube" };
+  $$("[data-social]").forEach((el) => wire(el, (C.social || {})[el.dataset.social], `Our ${names[el.dataset.social]} link is coming`, "We'll add the link to our official account here very soon."));
   $$("[data-form=athlete]").forEach((el) => wire(el, C.forms.athlete, "Applications open soon", "The athlete application form goes live shortly. Check back here, or ask your coach or academy to get in touch."));
   $$("[data-form=donor]").forEach((el) => wire(el, C.forms.donor, "The donor waitlist opens soon", "We can't accept donations until our NGO partner and payment setup are in place. The waitlist form goes live shortly."));
   $$("[data-form=report]").forEach((el) => wire(el, C.forms.report, "Reporting opens at launch", "Until then, if anyone asks an athlete for money in our name, please don't pay. Our official contact details will be listed here."));
   $$("[data-email]").forEach((el) => { if (C.email) { el.textContent = C.email; el.href = "mailto:" + C.email; } else { el.textContent = "listed at launch"; el.removeAttribute("href"); } });
+  $$("[data-gmail]").forEach((el) => { if (C.gmail) { el.textContent = C.gmail; el.href = "mailto:" + C.gmail; } else { el.textContent = "listed soon"; el.removeAttribute("href"); } });
   if (!C.preview) $$(".preview-bar").forEach((b) => b.remove());
 
   // campaign cards
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>';
+  const yt = (v) => (String(v || "").match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/) || [, /^[\w-]{11}$/.test(v || "") ? v : ""])[1];
   const data = typeof BAA_CAMPAIGNS !== "undefined" ? BAA_CAMPAIGNS : [];
   const goal = (c) => c.budget.reduce((s, b) => s + b[1], 0);
   const pct = (c) => Math.min(100, Math.round((c.raised / goal(c)) * 100));
   const card = (c) => `
-    <a class="camp" href="campaign.html#${esc(c.id)}">
+    <div class="camp-wrap"><a class="camp" href="campaign.html#${esc(c.id)}">
       <div class="pic"><img src="${esc(c.img)}" alt="" loading="lazy" width="640" height="400">${c.example ? '<span class="badge">EXAMPLE</span>' : ""}<span class="badge v">✓ Verified</span>${c.pb ? `<span class="pb"><b>${esc(c.pb[0])}</b>${esc(c.pb[1])}</span>` : ""}</div>
       <div class="body">
         <div class="tags"><span>${esc(c.sport)}</span><span>${esc(c.state)}</span><span>${esc(c.gender)}</span></div>
@@ -73,7 +84,7 @@ document.documentElement.classList.add("js");
         <div class="bar" role="progressbar" aria-valuenow="${pct(c)}" aria-valuemin="0" aria-valuemax="100" aria-label="${pct(c)}% funded"><i style="width:${pct(c)}%"></i></div>
         <div class="meta"><span>${c.supporters} supporters</span><span>${c.daysLeft} days left</span></div>
       </div>
-    </a>`;
+    </a><a class="watch-btn" href="campaign.html#${esc(c.id)}-watch">${PLAY}Watch me compete</a></div>`;
   const featured = $("#featured");
   if (featured) featured.innerHTML = data.slice(0, 3).map(card).join("");
 
@@ -99,9 +110,10 @@ document.documentElement.classList.add("js");
   const page = $("#campaign");
   if (page) {
     const show = () => {
-      const c = data.find((x) => x.id === location.hash.slice(1)) || data[0];
+      const h = location.hash.slice(1), wantWatch = h.endsWith("-watch");
+      const c = data.find((x) => x.id === h.replace(/-watch$/, "")) || data[0];
       if (!c) return;
-      document.title = c.title + " | Back an Athlete";
+      document.title = c.title + " | Back An Athlete";
       const g = goal(c), p = pct(c);
       const rows = c.budget.map((b) => `<tr><td>${esc(b[0])}</td><td>${esc(b[2])}</td><td class="r">${inr(b[1])}</td></tr>`).join("");
       const share = `${c.title}: ${location.href}`;
@@ -113,15 +125,20 @@ document.documentElement.classList.add("js");
         </div>
         <div class="camp-page" style="margin-top:24px">
           <div>
-            <div class="pic"><img src="${esc(c.img)}" alt="" width="640" height="400"><span class="badge v">✓ Verified by Back an Athlete</span></div>
-            <nav class="tabs" aria-label="Campaign sections"><a href="#story-${esc(c.id)}">Story</a><a href="#budget-${esc(c.id)}">Budget</a><a href="#updates-${esc(c.id)}">Updates</a><a href="#report-${esc(c.id)}">Report</a></nav>
+            <div class="pic"><img src="${esc(c.img)}" alt="" width="640" height="400"><span class="badge v">✓ Verified by Back An Athlete</span></div>
+            <nav class="tabs" aria-label="Campaign sections"><a href="#story-${esc(c.id)}">Story</a><a href="#watch-${esc(c.id)}">Watch me compete</a><a href="#budget-${esc(c.id)}">Budget</a><a href="#updates-${esc(c.id)}">Updates</a><a href="#report-${esc(c.id)}">Reports</a></nav>
             <section id="story-${esc(c.id)}" class="stack" style="gap:12px"><h2 style="font-size:28px">The story</h2><p>${esc(c.story)}</p><p><strong>${esc(c.goal_note)}</strong></p>
-              <h3 style="margin-top:8px">Results so far</h3><ul class="checks">${c.results.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></section>
+              <h3 style="margin-top:8px">Results so far</h3><ul class="checks">${c.results.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+              ${c.instagram ? `<p class="small">Follow ${esc(c.name || "the athlete")} on Instagram: <a href="https://www.instagram.com/${esc(c.instagram.replace(/^@/, ""))}/" target="_blank" rel="noopener">@${esc(c.instagram.replace(/^@/, ""))}</a></p>` : ""}</section>
+            <section id="watch-${esc(c.id)}" class="stack" style="gap:14px;margin-top:36px"><h2 style="font-size:28px">Watch me compete</h2>
+              <p class="small">The events ${c.gender === "Women" ? "she" : "he"}'ll compete in from now through next season, so you can watch and cheer${c.example ? " (example dates)" : ""}.</p>
+              ${(c.events || []).length ? `<ul class="events">${c.events.map((e) => `<li><b>${esc(e[0])}</b><span>${esc(e[1])}</span><small>${esc(e[2])}</small></li>`).join("")}</ul>` : '<p class="small">Events will be listed here.</p>'}
+              <div class="video">${yt(c.video) ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt(c.video)}" title="Video: ${esc(c.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>` : `<div class="video-empty">${PLAY}<p><strong>A video from the athlete</strong><br>Training, competing, or a message to supporters. ${c.example ? "Each real campaign will have one here." : "Coming soon."}</p></div>`}</div></section>
             <section id="budget-${esc(c.id)}" class="stack" style="gap:12px;margin-top:36px"><h2 style="font-size:28px">Itemised budget</h2>
-              <p class="small">Every item is approved before the campaign goes live. Big costs are paid straight to the coach, academy or supplier; small ones are reimbursed against bills.</p>
+              <p class="small">Every item is approved before the campaign goes live. We oversee every spend: some needs are paid directly, and some money goes to the athlete for approved items, always against bills.</p>
               <div style="overflow-x:auto"><table class="budget"><thead><tr><th>Need</th><th>How it's paid</th><th class="r">Cost</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="2">Athlete's needs</td><td class="r">${inr(g)}</td></tr></tfoot></table></div></section>
             <section id="updates-${esc(c.id)}" class="stack" style="gap:12px;margin-top:36px"><h2 style="font-size:28px">Updates</h2><ul class="timeline">${c.updates.map((u) => `<li><b>${esc(u[0])}</b>${esc(u[1])}</li>`).join("")}</ul></section>
-            <section id="report-${esc(c.id)}" class="stack" style="gap:12px;margin-top:36px"><h2 style="font-size:28px">Final report</h2><p>When the campaign closes, we publish a report here and email it to every supporter: the amount raised, the fees deducted, the net amount spent, each item with its bill, and the athlete's results. The partner NGO confirms the figures.</p></section>
+            <section id="report-${esc(c.id)}" class="stack" style="gap:12px;margin-top:36px"><h2 style="font-size:28px">Reports</h2><p>Once the money is spent, we publish a report here and email it to every supporter: the amount raised, the fees deducted, the net amount spent, each item with its bill, and the athlete's results. The partner NGO confirms the figures.</p><p>About 3 months after the campaign closes, a progress report shows where the athlete is then.</p></section>
           </div>
           <aside class="give" aria-label="Back this athlete">
             <div class="money"><b>${inr(c.raised)}</b><span>raised of ${inr(g)}</span></div>
@@ -131,44 +148,38 @@ document.documentElement.classList.add("js");
             <a class="btn btn-acc" href="#" id="give-btn">Back this athlete</a>
             <a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">Share on WhatsApp</a>
             <button class="btn btn-line btn-sm" type="button" id="copy">Copy link</button>
-            <p class="small">Minimum gift ₹500. Donations go to our registered NGO partner, which issues a receipt (80G where applicable). Indian donors only during the pilot.</p>
+            <p class="small">Minimum gift ₹500. Donations go to our registered NGO partner, which issues a tax receipt under section 133 (formerly 80G) where applicable.</p>
           </aside>
         </div>`;
       $$(".amounts button", page).forEach((b) => b.addEventListener("click", () => { $$(".amounts button", page).forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); }));
       $("#give-btn").addEventListener("click", (e) => {
         if (C.donationsOpen && C.donateUrl) return void (e.currentTarget.href = C.donateUrl);
         e.preventDefault();
-        soon("Donations open in January 2027", "We'll start accepting donations once our NGO partner and payment setup are in place. Join the waitlist and we'll invite you to give the moment campaigns go live.");
+        soon("Pilot opening soon", "We'll start accepting donations once our NGO partner and payment setup are in place. Join the waitlist and we'll invite you to give the moment campaigns go live.");
       });
       $("#copy").addEventListener("click", async (e) => {
         try { await navigator.clipboard.writeText(location.href); e.target.textContent = "Link copied"; } catch { e.target.textContent = "Copy the address bar link"; }
       });
-      window.scrollTo(0, 0);
+      if (wantWatch) requestAnimationFrame(() => document.getElementById("watch-" + c.id)?.scrollIntoView());
+      else window.scrollTo(0, 0);
     };
     show();
-    window.addEventListener("hashchange", () => { if (data.some((x) => x.id === location.hash.slice(1))) show(); });
+    window.addEventListener("hashchange", () => { if (data.some((x) => x.id === location.hash.slice(1).replace(/-watch$/, ""))) show(); });
   }
 
-  // athlete eligibility check
+  // athlete eligibility questions, then on to the application form (no instant result: the team reviews every application)
   const elig = $("#eligibility");
   elig?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const v = (n) => elig.querySelector(`input[name="${n}"]:checked`)?.value;
-    const a = { age: v("age"), sport: v("sport"), level: v("level"), coach: v("coach"), need: v("need") };
-    const ok = $("#elig-ok"), wait = $("#elig-wait"), err = $("#elig-err");
-    ok.classList.remove("show"); wait.classList.remove("show");
-    if (Object.values(a).some((x) => !x)) { err.hidden = false; err.focus(); return; }
+    const names = ["age", "sport", "level", "coach", "need"];
+    const a = Object.fromEntries(names.map((n) => [n, elig.querySelector(`input[name="${n}"]:checked`)?.value]));
+    const err = $("#elig-err"), young = $("#elig-young");
+    if (names.some((n) => !a[n])) { err.hidden = false; err.focus(); return; }
     err.hidden = true;
-    const why = [];
-    if (a.age === "under14") why.push("Athletes need to be 14 or older to apply.");
-    if (a.sport === "cricket") why.push("Cricket isn\u2019t part of our programme, as it already has strong support in India.");
-    if (a.level === "no") why.push("You need to have competed at district level or above.");
-    if (a.need === "no") why.push("We prioritise athletes whose families can't cover their training costs.");
-    $("#elig-minor").hidden = a.age !== "14to17";
-    $("#elig-coach").hidden = a.coach !== "no";
-    const target = why.length ? wait : ok;
-    if (why.length) $("#elig-why").innerHTML = why.map((w) => `<li>${esc(w)}</li>`).join("");
-    target.classList.add("show"); target.tabIndex = -1; target.focus();
+    if (a.age === "no") { young.classList.add("show"); young.focus(); return; }
+    young.classList.remove("show");
+    if (!C.forms.athlete) return soon("The application form opens soon", "Thank you. The application form goes live shortly. Please check back here.");
+    location.href = C.forms.athlete + (C.forms.athlete.includes("?") ? "&" : "?") + new URLSearchParams(a);
   });
 
   // count-up numbers

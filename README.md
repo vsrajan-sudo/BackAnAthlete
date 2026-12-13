@@ -29,10 +29,17 @@ python3 tools/build.py && rm -rf docs && cp -r site docs
 ```
 
 ## Logo and colours
-The logo is drawn as vector files by `tools/gen_logo.py` (`python3 tools/gen_logo.py site/assets/img`):
-`logo.svg` (the shield, also the favicon), `logo-full.svg` (shield, name and tagline) and `logo-full-white.svg` (for dark backgrounds).
-`og-image.png` is the picture WhatsApp and social media show when someone shares a link; it uses `SITE_URL` in `tools/build.py`, so change that if the site's address changes.
-Colours: navy `#0B2257` and orange `#F37A0C`, from the logo. Headlines use Fira Sans, the logo's lettering.
+The master logo is `brand/logo-source.jpg`. `python3 tools/prepare_logo.py` makes every logo file the site uses
+(header, footer, favicons, iPhone icon) in `docs/assets/img/`. `og-image.png` is the picture WhatsApp and social media
+show when someone shares a link; it uses `SITE_URL` in `tools/build.py`.
+Colours: navy `#0B2257` and orange `#F37A0C`, with the logo's blue `#1580C8` and green `#4FAE2B` as accents.
+
+## Real photos
+The pictures start as original pen-scribble drawings. To use real photographs, add them to `docs/assets/img/photos/`
+(names are listed in the README there) and rebuild: each photo replaces its drawing everywhere.
+
+## Official channels
+Instagram, X, YouTube, the Gmail address and the official email go in `BAA_CONFIG` at the top of `src/assets/js/site.js`.
 
 ## Artwork
 Every athlete picture is an original pen-scribble drawing made by `tools/gen_scribble.py` (`python3 tools/gen_scribble.py site/assets/img`). The watercolour backgrounds come from `tools/gen_expressive.py textures`. Each scene is a short function, so poses and sports are easy to change. Pages pick an image with a `[[photo key |caption]]` tag, using the keys listed in `PHOTOS` in `tools/build.py`.

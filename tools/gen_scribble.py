@@ -356,6 +356,85 @@ def _(p, W, H):
     p.arc(W * .5, H * .5, W * .44, H * .4, 3.5, 2.2, w=2.2, op=.7, col=ACC)
 
 
+# ---- first-phase Olympic individual sports (Dec 2026) ----
+def seg(p, a, b, n=3, w=1.4, op=.85, jit=1.5):
+    """A straight hand-drawn stroke from a to b (pen.line needs several points to show)."""
+    pts = [(a[0] + (b[0] - a[0]) * t / 12, a[1] + (b[1] - a[1]) * t / 12) for t in range(13)]
+    for _ in range(n):
+        p.line(pts, w=w, op=op, jit=jit)
+
+
+@scene("ex-swimming", 52)
+def _(p, W, H):
+    J = athlete(p, "stand", W * .44, H * .5 + 44 * 6.4, 6.4, motion=False,
+                extra=dict(t=92, ls=94, le=98, rs=206, re=168, lh=-84, lk=-92, rh=-96, rk=-88))
+    for i in range(7):  # water
+        y = H * (.47 + i * .065)
+        pts = [(W * .04 + k * W * .046, y + math.sin(k * .9 + i) * 9) for k in range(21)]
+        p.line(pts, w=1.1, op=.45 - i * .04, jit=2)
+    for k in range(3):
+        p.arc(W * .86, H * .46, 40 + k * 16, 18 + k * 6, 3.4, 2.8, w=1.0, op=.5)
+    p.arc(W * .46, H * .44, W * .42, H * .1, 3.4, 2.6, w=2.2, op=.75, col=ACC)
+
+
+@scene("ex-badminton", 53)
+def _(p, W, H):
+    ground_line(p, W * .12, W * .88, H * .94)
+    J = athlete(p, "stand", W * .42, H * .94, 5.4,
+                extra=dict(t=172, ls=132, le=158, rs=196, re=162, lh=-30, lk=-14, rh=36, rk=20))
+    h = J["hdR"]; top = (h[0] + W * .01, h[1] - H * .1)
+    seg(p, h, top, w=1.8)
+    for _ in range(5):
+        p.arc(top[0], top[1] - 30, 24, 34, p.r.uniform(0, 6.28), 6.1, w=1.1, op=.8)
+    sx, sy = W * .74, H * .2  # shuttle
+    p.ball(sx, sy, 9, n=20)
+    for k in range(5):
+        seg(p, (sx, sy), (sx + 30 + k * 4, sy - 22 + k * 11), n=1, w=.9, op=.7, jit=.6)
+    p.arc(W * .6, H * .3, W * .2, H * .16, 3.2, 2.0, w=2.2, op=.75, col=ACC)
+
+
+@scene("ex-shooting", 54)
+def _(p, W, H):
+    ground_line(p, W * .1, W * .9, H * .94)
+    J = athlete(p, "stand", W * .36, H * .92, 6.9, motion=False,
+                extra=dict(t=186, ls=70, le=128, rs=100, re=74, lh=-14, lk=-6, rh=14, rk=6))
+    sh = J["hdL"]
+    a, b = (J["hdR"][0] - 40, J["hdR"][1] - 6), (sh[0] + W * .26, sh[1] - 10)
+    seg(p, a, b, n=4, w=2.2, op=.9)
+    for r in (70, 46, 22):  # target
+        for _ in range(2):
+            p.arc(W * .86, H * .36, r, r, p.r.uniform(0, 6.28), 6.1, w=1.0, op=.7)
+    p.ball(W * .86, H * .36, 10, n=24)
+    p.arc(W * .86, H * .36, 96, 96, 3.5, 2.3, w=2.2, op=.75, col=ACC)
+
+
+@scene("ex-judo", 55)
+def _(p, W, H):
+    ground_line(p, W * .08, W * .92, H * .93)
+    athlete(p, "stand", W * .38, H * .93, 6.4, motion=False,
+            extra=dict(t=150, ls=78, le=104, rs=96, re=118, lh=-36, lk=-14, rh=42, rk=4))
+    athlete(p, "stand", W * .64, H * .8, 6.0, True, walks=3000,
+            extra=dict(t=212, ls=-140, le=-120, rs=60, re=20, lh=120, lk=150, rh=70, rk=95))
+    p.arc(W * .52, H * .45, W * .36, H * .36, 3.6, 2.2, w=2.2, op=.7, col=ACC)
+
+
+@scene("ex-tabletennis", 56)
+def _(p, W, H):
+    ground_line(p, W * .06, W * .94, H * .94)
+    J = athlete(p, "stand", W * .3, H * .93, 6.6,
+                extra=dict(t=160, ls=-50, le=-80, rs=104, re=62, lh=-32, lk=-18, rh=38, rk=10))
+    h = J["hdR"]
+    p.ball(h[0] + 16, h[1] - 8, 20, n=40)  # bat
+    ty = H * .6
+    seg(p, (W * .5, ty), (W * .97, ty), n=4, w=2.0)
+    seg(p, (W * .52, ty + 14), (W * .97, ty + 14), n=2, w=1.2, op=.6)
+    seg(p, (W * .73, ty), (W * .73, ty - 50), n=3, w=1.4)
+    for x in (W * .55, W * .93):
+        seg(p, (x, ty + 14), (x, H * .93), n=2, w=1.3, op=.7)
+    p.ball(W * .62, H * .38, 9, n=20)
+    p.arc(W * .5, H * .44, W * .18, H * .12, 3.0, 1.8, w=2.2, op=.75, col=ACC)
+
+
 if __name__ == "__main__":
     only = set(sys.argv[2:])
     for sc in SCENES:
