@@ -9,7 +9,7 @@ const BAA_CAMPAIGNS = [
     id: "sprinter-kerala", example: true, pb: ["PB", "100m · 12.1s"],
     title: "Help a 20-year-old sprinter from Kerala break 12 seconds",
     sport: "Athletics", state: "Kerala", gender: "Women", age: 20, level: "University medallist",
-    img: "assets/img/photos/athletics.jpg", raised: 22000, supporters: 19, daysLeft: 34,
+    img: "assets/img/photos/lanes.jpg", raised: 22000, supporters: 19, daysLeft: 34,
     story: "She runs 12.1s for the 100m and has been one step from a national-level breakthrough for two seasons. Her coach has a plan to get her under 12 seconds. What's missing is proper spikes, fitness testing and a season of competitions.",
     results: ["Silver, inter-university 100m", "State bronze, 200m", "Personal best 100m: 12.1s"],
     goal_note: "Goal: under 12.0s and a place at the national inter-state meet.",

@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "brand", "logo-source.jpg")
 CROP = dict(left=101, top=131, right=1211, bottom=487,  # whole logo, with a little margin
             mark_right=517,                          # where the A ribbon ends and the lettering begins
-            tagline_top=367)                          # where the tagline row starts
+            tagline_top=390)                          # between the bottom of "Athlete" (row 377) and the tagline (row 401)
 
 
 def white_to_alpha(img):
